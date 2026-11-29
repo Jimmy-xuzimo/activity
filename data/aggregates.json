@@ -1,6 +1,6 @@
 {
   "totals": {
-    "commits": 311,
+    "commits": 316,
     "repos": 32,
     "releases": 38,
     "prsOpened": 96,
@@ -9,9 +9,9 @@
     "issueComments": 82,
     "starsReceived": 27,
     "forksReceived": 1,
-    "additions": 320923,
+    "additions": 320931,
     "deletions": 69463,
-    "net": 251460
+    "net": 251468
   },
   "byMonth": [
     {
@@ -100,10 +100,10 @@
     },
     {
       "month": "2026-11",
-      "commits": 61,
-      "additions": 81171,
+      "commits": 66,
+      "additions": 81179,
       "deletions": 28153,
-      "events": 86
+      "events": 91
     }
   ],
   "byWeekdayHour": [
@@ -274,7 +274,7 @@
       0,
       0,
       0,
-      0,
+      5,
       2,
       11,
       2,
@@ -294,61 +294,61 @@
     {
       "name": "TypeScript",
       "bytes": 53692480,
-      "pct": 0.5651795856499732,
+      "pct": 0.5666286704937786,
       "color": "#3178c6"
     },
     {
       "name": "Python",
-      "bytes": 19995675,
-      "pct": 0.2104791455207792,
+      "bytes": 19798454,
+      "pct": 0.20893748375661234,
       "color": "#3572A5"
     },
     {
       "name": "Rust",
       "bytes": 7355477,
-      "pct": 0.07742546895054778,
+      "pct": 0.07762398297410675,
       "color": "#dea584"
     },
     {
       "name": "JavaScript",
-      "bytes": 4069388,
-      "pct": 0.042835328591433526,
+      "bytes": 4059183,
+      "pct": 0.0428374600424668,
       "color": "#f1e05a"
     },
     {
       "name": "Swift",
       "bytes": 3268355,
-      "pct": 0.034403468132912056,
+      "pct": 0.034491676457330596,
       "color": "#F05138"
     },
     {
       "name": "Kotlin",
       "bytes": 2150342,
-      "pct": 0.02263500215608842,
+      "pct": 0.022693036875311642,
       "color": "#A97BFF"
     },
     {
       "name": "CSS",
-      "bytes": 1002015,
-      "pct": 0.010547443934701058,
+      "bytes": 988339,
+      "pct": 0.010430161049874221,
       "color": "#663399"
     },
     {
       "name": "HTML",
-      "bytes": 923333,
-      "pct": 0.009719218824627706,
+      "bytes": 911895,
+      "pct": 0.009623430534032406,
       "color": "#e34c26"
     },
     {
       "name": "Go",
       "bytes": 702751,
-      "pct": 0.007397321170396753,
+      "pct": 0.007416287435748421,
       "color": "#00ADD8"
     },
     {
       "name": "MDX",
       "bytes": 680075,
-      "pct": 0.00715862829787161,
+      "pct": 0.007176982569738938,
       "color": "#fcb32c"
     }
   ],
@@ -376,22 +376,22 @@
     {
       "repo": "Jimmy-xuzimo/ciyu-vocab",
       "name": "ciyu-vocab",
-      "commits": 41,
-      "additions": 20705,
+      "commits": 42,
+      "additions": 20707,
       "deletions": 4931,
       "stars": 7,
       "releases": 2,
-      "lastActivityAt": "2026-10-22T11:36:05Z"
+      "lastActivityAt": "2026-11-28T02:41:37Z"
     },
     {
       "repo": "Jimmy-xuzimo/Chronos-Monitoring",
       "name": "Chronos-Monitoring",
-      "commits": 20,
-      "additions": 27398,
+      "commits": 21,
+      "additions": 27400,
       "deletions": 22543,
       "stars": 2,
       "releases": 3,
-      "lastActivityAt": "2026-11-16T04:05:35Z"
+      "lastActivityAt": "2026-11-28T02:39:07Z"
     },
     {
       "repo": "Jimmy-xuzimo/Chronos-Agents",
@@ -416,12 +416,12 @@
     {
       "repo": "Jimmy-xuzimo/Chronos-Widgets",
       "name": "Chronos-Widgets",
-      "commits": 9,
-      "additions": 8496,
+      "commits": 10,
+      "additions": 8497,
       "deletions": 383,
       "stars": 0,
       "releases": 5,
-      "lastActivityAt": "2026-11-16T04:05:31Z"
+      "lastActivityAt": "2026-11-28T02:39:03Z"
     },
     {
       "repo": "Jimmy-xuzimo/about-me",
@@ -444,16 +444,6 @@
       "lastActivityAt": "2026-10-16T11:41:59Z"
     },
     {
-      "repo": "Jimmy-xuzimo/deepseek-local-bridge",
-      "name": "deepseek-local-bridge",
-      "commits": 8,
-      "additions": 12077,
-      "deletions": 1219,
-      "stars": 1,
-      "releases": 2,
-      "lastActivityAt": "2026-10-17T11:37:35Z"
-    },
-    {
       "repo": "Jimmy-xuzimo/Essay-Assistant",
       "name": "Essay-Assistant",
       "commits": 7,
@@ -474,6 +464,16 @@
       "lastActivityAt": "2026-04-17T15:39:01Z"
     },
     {
+      "repo": "Jimmy-xuzimo/PianoScoreFollower",
+      "name": "PianoScoreFollower",
+      "commits": 6,
+      "additions": 24687,
+      "deletions": 2636,
+      "stars": 1,
+      "releases": 1,
+      "lastActivityAt": "2026-11-28T02:39:08Z"
+    },
+    {
       "repo": "Jimmy-xuzimo/PianoScoreFollower-Web",
       "name": "PianoScoreFollower-Web",
       "commits": 6,
@@ -482,16 +482,6 @@
       "stars": 1,
       "releases": 0,
       "lastActivityAt": "2026-11-02T11:28:09Z"
-    },
-    {
-      "repo": "Jimmy-xuzimo/PianoScoreFollower",
-      "name": "PianoScoreFollower",
-      "commits": 5,
-      "additions": 24686,
-      "deletions": 2636,
-      "stars": 1,
-      "releases": 1,
-      "lastActivityAt": "2026-11-01T16:45:21Z"
     },
     {
       "repo": "Jimmy-xuzimo/activity",
@@ -623,7 +613,7 @@
   "eventTypes": [
     {
       "type": "commit",
-      "count": 311
+      "count": 316
     },
     {
       "type": "pr_opened",

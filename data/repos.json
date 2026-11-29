@@ -48,7 +48,7 @@
     "url": "https://github.com/Jimmy-xuzimo/ciyu-vocab",
     "homepageUrl": "https://jimmy-xuzimo.github.io/ciyu-vocab/",
     "createdAt": "2025-11-22T06:46:41Z",
-    "pushedAt": "2026-10-22T11:36:31Z",
+    "pushedAt": "2026-11-28T02:41:37Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -58,11 +58,11 @@
     "topics": [],
     "stars": 9,
     "forks": 1,
-    "diskUsage": 3882,
+    "diskUsage": 3884,
     "defaultBranch": "main",
     "totals": {
-      "commits": 41,
-      "additions": 20705,
+      "commits": 42,
+      "additions": 20707,
       "deletions": 4931,
       "releases": 2,
       "issues": 0,
@@ -109,7 +109,7 @@
       }
     ],
     "firstCommitAt": "2025-11-22T06:47:14Z",
-    "lastCommitAt": "2026-10-22T11:36:05Z"
+    "lastCommitAt": "2026-11-28T02:41:37Z"
   },
   {
     "id": "R_kgDOQjiXqw",
@@ -213,7 +213,7 @@
     "url": "https://github.com/Jimmy-xuzimo/Chronos-Monitoring",
     "homepageUrl": "https://jimmy-xuzimo.github.io/Chronos-Monitoring/",
     "createdAt": "2026-01-05T12:27:05Z",
-    "pushedAt": "2026-11-16T04:05:36Z",
+    "pushedAt": "2026-11-28T02:39:07Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -228,13 +228,13 @@
       "nas",
       "self-hosted"
     ],
-    "stars": 2,
+    "stars": 3,
     "forks": 0,
-    "diskUsage": 17300,
+    "diskUsage": 17302,
     "defaultBranch": "main",
     "totals": {
-      "commits": 20,
-      "additions": 27398,
+      "commits": 21,
+      "additions": 27400,
       "deletions": 22543,
       "releases": 3,
       "issues": 0,
@@ -299,7 +299,7 @@
       }
     ],
     "firstCommitAt": "2026-01-05T12:27:28Z",
-    "lastCommitAt": "2026-11-16T04:05:35Z"
+    "lastCommitAt": "2026-11-28T02:39:07Z"
   },
   {
     "id": "R_kgDOQ0EIjQ",
@@ -309,7 +309,7 @@
     "url": "https://github.com/Jimmy-xuzimo/Jimmy-xuzimo",
     "homepageUrl": null,
     "createdAt": "2026-01-05T13:40:13Z",
-    "pushedAt": "2026-11-21T09:59:23Z",
+    "pushedAt": "2026-11-28T10:40:29Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -319,7 +319,7 @@
     "topics": [],
     "stars": 1,
     "forks": 0,
-    "diskUsage": 735,
+    "diskUsage": 741,
     "defaultBranch": "main",
     "totals": {
       "commits": 44,
@@ -984,7 +984,7 @@
     "url": "https://github.com/Jimmy-xuzimo/PianoScoreFollower",
     "homepageUrl": "https://jimmy-xuzimo.github.io/PianoScoreFollower/",
     "createdAt": "2026-10-06T13:55:55Z",
-    "pushedAt": "2026-11-01T16:47:10Z",
+    "pushedAt": "2026-11-28T02:39:09Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -994,11 +994,11 @@
     "topics": [],
     "stars": 1,
     "forks": 0,
-    "diskUsage": 88729,
+    "diskUsage": 88730,
     "defaultBranch": "main",
     "totals": {
-      "commits": 5,
-      "additions": 24686,
+      "commits": 6,
+      "additions": 24687,
       "deletions": 2636,
       "releases": 1,
       "issues": 0,
@@ -1051,7 +1051,7 @@
       }
     ],
     "firstCommitAt": "2026-10-06T13:51:19Z",
-    "lastCommitAt": "2026-11-01T16:45:21Z"
+    "lastCommitAt": "2026-11-28T02:39:08Z"
   },
   {
     "id": "R_kgDOU_Hr6Q",
@@ -1314,91 +1314,6 @@
     "lastCommitAt": null
   },
   {
-    "id": "R_kgDOVMU3yQ",
-    "name": "deepseek-local-bridge",
-    "nameWithOwner": "Jimmy-xuzimo/deepseek-local-bridge",
-    "description": "把 DeepSeek 网页版桥接成本地 OpenAI 兼容 API：一次登录，Chatbox / Codex CLI 等客户端即可使用（Windows / macOS / Linux，支持流式、深度思考、联网搜索、附件与工具调用）",
-    "url": "https://github.com/Jimmy-xuzimo/deepseek-local-bridge",
-    "homepageUrl": "https://jimmy-xuzimo.github.io/deepseek-local-bridge/",
-    "createdAt": "2026-10-16T13:37:11Z",
-    "pushedAt": "2026-10-17T11:37:42Z",
-    "isFork": false,
-    "isArchived": false,
-    "primaryLanguage": {
-      "name": "Python",
-      "color": "#3572A5"
-    },
-    "topics": [
-      "chatbox",
-      "codex",
-      "deepseek",
-      "fastapi",
-      "local-api",
-      "openai-api",
-      "playwright"
-    ],
-    "stars": 1,
-    "forks": 0,
-    "diskUsage": 223,
-    "defaultBranch": "main",
-    "totals": {
-      "commits": 8,
-      "additions": 12077,
-      "deletions": 1219,
-      "releases": 2,
-      "issues": 0,
-      "pullRequests": 0,
-      "stars": 1,
-      "forks": 0
-    },
-    "languages": [
-      {
-        "name": "Python",
-        "bytes": 197221,
-        "pct": 0.8117660617485687,
-        "color": "#3572A5"
-      },
-      {
-        "name": "CSS",
-        "bytes": 13676,
-        "pct": 0.056290722897021236,
-        "color": "#663399"
-      },
-      {
-        "name": "HTML",
-        "bytes": 11438,
-        "pct": 0.04707906467506061,
-        "color": "#e34c26"
-      },
-      {
-        "name": "JavaScript",
-        "bytes": 10205,
-        "pct": 0.0420040090058571,
-        "color": "#f1e05a"
-      },
-      {
-        "name": "PowerShell",
-        "bytes": 5811,
-        "pct": 0.023918206402061305,
-        "color": "#012456"
-      },
-      {
-        "name": "Shell",
-        "bytes": 4339,
-        "pct": 0.017859421369565306,
-        "color": "#89e051"
-      },
-      {
-        "name": "Batchfile",
-        "bytes": 263,
-        "pct": 0.001082513901865793,
-        "color": "#C1F12E"
-      }
-    ],
-    "firstCommitAt": "2026-10-16T13:41:50Z",
-    "lastCommitAt": "2026-10-17T11:37:35Z"
-  },
-  {
     "id": "R_kgDOVf0THA",
     "name": "ics-lite",
     "nameWithOwner": "Jimmy-xuzimo/ics-lite",
@@ -1478,7 +1393,7 @@
     "url": "https://github.com/Jimmy-xuzimo/Chronos-Widgets",
     "homepageUrl": "https://jimmy-xuzimo.github.io/Chronos-Widgets/",
     "createdAt": "2026-11-04T03:05:39Z",
-    "pushedAt": "2026-11-16T04:08:15Z",
+    "pushedAt": "2026-11-28T02:39:03Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -1488,11 +1403,11 @@
     "topics": [],
     "stars": 0,
     "forks": 0,
-    "diskUsage": 2692,
+    "diskUsage": 2693,
     "defaultBranch": "main",
     "totals": {
-      "commits": 9,
-      "additions": 8496,
+      "commits": 10,
+      "additions": 8497,
       "deletions": 383,
       "releases": 5,
       "issues": 0,
@@ -1539,7 +1454,7 @@
       }
     ],
     "firstCommitAt": "2026-11-04T03:05:37Z",
-    "lastCommitAt": "2026-11-16T04:05:31Z"
+    "lastCommitAt": "2026-11-28T02:39:03Z"
   },
   {
     "id": "R_kgDOVi6XCw",
@@ -1644,7 +1559,7 @@
     "url": "https://github.com/Jimmy-xuzimo/activity",
     "homepageUrl": "https://jimmy-xuzimo.github.io/activity/",
     "createdAt": "2026-11-05T11:30:41Z",
-    "pushedAt": "2026-11-21T19:16:16Z",
+    "pushedAt": "2026-11-29T07:00:32Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -1654,7 +1569,7 @@
     "topics": [],
     "stars": 0,
     "forks": 0,
-    "diskUsage": 1189,
+    "diskUsage": 1201,
     "defaultBranch": "main",
     "totals": {
       "commits": 5,

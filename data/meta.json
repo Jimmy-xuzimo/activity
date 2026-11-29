@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-22T06:49:04.975Z",
-  "sourceUpdatedAt": "2026-11-22T06:49:04.975Z",
+  "generatedAt": "2026-11-29T07:00:59.653Z",
+  "sourceUpdatedAt": "2026-11-29T07:00:59.653Z",
   "firstActivityAt": "2025-11-21T13:56:55Z",
-  "lastActivityAt": "2026-11-16T04:08:38Z",
+  "lastActivityAt": "2026-11-28T02:41:37Z",
   "syncIntervalMinutes": 720,
   "coverage": {
     "reposTotal": 32,
-    "reposPublic": 25,
-    "reposPrivate": 7,
+    "reposPublic": 24,
+    "reposPrivate": 8,
     "privateActivity": "anonymized",
     "nonDefaultBranch": false
   },
@@ -18,8 +18,8 @@
     "excludes": "github-actions[bot] commits, chore(data): sync commits"
   },
   "counts": {
-    "events": 684,
-    "commits": 311,
-    "daysActive": 79
+    "events": 689,
+    "commits": 316,
+    "daysActive": 80
   }
 }
