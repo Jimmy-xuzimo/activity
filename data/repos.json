@@ -309,7 +309,7 @@
     "url": "https://github.com/Jimmy-xuzimo/Jimmy-xuzimo",
     "homepageUrl": null,
     "createdAt": "2026-01-05T13:40:13Z",
-    "pushedAt": "2026-11-28T10:40:29Z",
+    "pushedAt": "2026-11-29T10:44:01Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -319,7 +319,7 @@
     "topics": [],
     "stars": 1,
     "forks": 0,
-    "diskUsage": 741,
+    "diskUsage": 746,
     "defaultBranch": "main",
     "totals": {
       "commits": 44,
@@ -1559,7 +1559,7 @@
     "url": "https://github.com/Jimmy-xuzimo/activity",
     "homepageUrl": "https://jimmy-xuzimo.github.io/activity/",
     "createdAt": "2026-11-05T11:30:41Z",
-    "pushedAt": "2026-11-29T07:01:12Z",
+    "pushedAt": "2026-11-29T07:28:17Z",
     "isFork": false,
     "isArchived": false,
     "primaryLanguage": {
@@ -1569,7 +1569,7 @@
     "topics": [],
     "stars": 0,
     "forks": 0,
-    "diskUsage": 1201,
+    "diskUsage": 1278,
     "defaultBranch": "main",
     "totals": {
       "commits": 5,
@@ -1584,26 +1584,26 @@
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 80758,
-        "pct": 0.4164329029330473,
+        "bytes": 83945,
+        "pct": 0.4258681480354108,
         "color": "#3178c6"
       },
       {
         "name": "Astro",
         "bytes": 58519,
-        "pct": 0.3017563219339136,
+        "pct": 0.29687745732186793,
         "color": "#ff5a03"
       },
       {
         "name": "CSS",
         "bytes": 54241,
-        "pct": 0.27969658842456996,
+        "pct": 0.27517439058417675,
         "color": "#663399"
       },
       {
         "name": "JavaScript",
         "bytes": 410,
-        "pct": 0.0021141867084691224,
+        "pct": 0.0020800040585445046,
         "color": "#f1e05a"
       }
     ],
