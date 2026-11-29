@@ -16,9 +16,10 @@ import {
   searchCommentedIssues,
   LOGIN,
 } from './lib/github.ts';
-import { getCallCount, mapLimit, setToken } from './lib/http.ts';
+import { getCallCount, mapLimit, rest, setToken } from './lib/http.ts';
 import {
   activeDayCount,
+  anonymizePrivateEvent,
   buildAggregates,
   buildCalendar,
   buildRepos,
@@ -26,6 +27,8 @@ import {
   eventsFromGlobal,
   localDate,
   mergeEvents,
+  privateAlias,
+  privateEventId,
 } from './lib/build.ts';
 import type { GlobalActivity, RepoActivityRaw } from './lib/build.ts';
 import type {
@@ -115,6 +118,38 @@ async function main(): Promise<void> {
       ? new Date(Date.parse(firstActivityAt) - 24 * 60 * 60 * 1000).toISOString()
       : previousState.commentsSince;
 
+  const [globalPulls, globalIssues, commentedIssues] = await Promise.all([
+    fetchUserPullRequests(),
+    fetchUserIssues(),
+    searchCommentedIssues(),
+  ]);
+  const knownRepos = new Map(
+    [...globalPulls.map((pull) => pull.repo), ...globalIssues.map((issue) => issue.repo), ...repos]
+      .map((repo) => [repo.nameWithOwner.toLowerCase(), repo] as const),
+  );
+  const issuesToScan = commentedIssues.filter((issue) => issue.updated_at >= commentsSince);
+  const unknownSlugs = new Set(
+    issuesToScan.map((issue) => issue.repo.toLowerCase()).filter((slug) => !knownRepos.has(slug)),
+  );
+  await mapLimit([...unknownSlugs], 4, async (slug) => {
+    try {
+      const repo = await rest<{ full_name: string; name: string; private: boolean } | null>(
+        `/repos/${slug}`, { allow404: true },
+      );
+      if (repo) knownRepos.set(slug, { nameWithOwner: repo.full_name, name: repo.name, isPrivate: repo.private });
+    } catch {
+      throw new Error('Could not verify visibility for a commented repository');
+    }
+  });
+  const privateRepos = [...knownRepos.values()].filter((repo) => repo.isPrivate);
+  const privateSlugs = new Map(privateRepos.map((repo) => [repo.nameWithOwner.toLowerCase(), repo.nameWithOwner]));
+  const anonymize = (event: ActivityEvent) => anonymizePrivateEvent(event, privateSlugs);
+  const safePreviousEvents = previousEvents.map(anonymize);
+  const previousIds = new Set(safePreviousEvents.map((event) => event.id));
+  const previousCommitShas = new Set(
+    safePreviousEvents.filter((event) => event.type === 'commit').map((event) => event.meta?.sha),
+  );
+
   let detailCalls = 0;
 
   const activities = await mapLimit(repos, 4, async (repo): Promise<RepoActivityRaw> => {
@@ -131,8 +166,11 @@ async function main(): Promise<void> {
       commitList = await fetchCommitList(repo, commitSince);
     }
 
-    const detailTargets = commitList.filter(
-      (item) => !previousEvents.some((event) => event.type === 'commit' && event.meta?.sha === item.sha),
+    const repoAlias = repo.isPrivate ? privateAlias(repo.nameWithOwner) : null;
+    const detailTargets = commitList.filter((item) =>
+      repoAlias
+        ? !previousIds.has(privateEventId('commit', repoAlias, item.sha))
+        : !previousCommitShas.has(item.sha),
     );
 
     const details = await mapLimit(detailTargets, 6, async (item) => {
@@ -156,18 +194,12 @@ async function main(): Promise<void> {
     };
   });
 
-  const [globalPulls, globalIssues, commentedIssues] = await Promise.all([
-    fetchUserPullRequests(),
-    fetchUserIssues(),
-    searchCommentedIssues(),
-  ]);
-
-  const privateSlugs = new Set(repos.filter((repo) => repo.isPrivate).map((repo) => repo.nameWithOwner));
   const comments: GlobalActivity['comments'] = [];
   const commentIds = new Set<number>();
-  const issuesToScan = commentedIssues.filter((issue) => issue.updated_at >= commentsSince);
 
   await mapLimit(issuesToScan, 4, async (issue) => {
+    const repo = knownRepos.get(issue.repo.toLowerCase());
+    if (!repo) return;
     try {
       const list = await fetchIssueCommentsOf(issue.repo, issue.number, commentsSince);
       for (const comment of list) {
@@ -175,13 +207,17 @@ async function main(): Promise<void> {
         if (commentIds.has(comment.id)) continue;
         commentIds.add(comment.id);
         comments.push({
-          slug: issue.repo,
-          name: issue.repoName,
-          isPrivate: privateSlugs.has(issue.repo),
+          slug: repo.nameWithOwner,
+          name: repo.name,
+          isPrivate: repo.isPrivate,
           comment,
         });
       }
     } catch (error) {
+      if (repo.isPrivate) {
+        console.warn('[sync] skipped comments for a private repository');
+        return;
+      }
       const message = error instanceof Error ? error.message : String(error);
       console.warn(`[sync] skipped comments for ${issue.repo}#${issue.number}: ${message}`);
     }
@@ -195,7 +231,7 @@ async function main(): Promise<void> {
     ...activities.flatMap((activity) => eventsFromActivity(activity)),
     ...eventsFromGlobal({ pulls: globalPulls, issues: globalIssues, comments }),
   ];
-  const events = mergeEvents(previousEvents, incoming);
+  const events = mergeEvents(safePreviousEvents, incoming.map(anonymize));
   console.log(`[sync] events: ${previousEvents.length} + new = ${events.length} (details fetched ${detailCalls})`);
 
   const calendarCounts = await fetchContributionCalendar(firstActivityAt, runAt);
@@ -276,7 +312,7 @@ async function main(): Promise<void> {
 
   const bundle = { meta, profile: profileRecord, repos: reposPublic, events, calendar, aggregates, state };
 
-  const privateNames = repos.filter((repo) => repo.isPrivate).map((repo) => repo.name);
+  const privateNames = [...new Set(privateRepos.map((repo) => repo.name))];
   const validation = validateBundle(bundle, privateNames);
   if (!validation.ok) {
     console.error('[sync] validation failed, nothing written:\n' + validation.errors.join('\n'));
@@ -284,7 +320,7 @@ async function main(): Promise<void> {
   }
   for (const warning of validation.warnings) console.warn(`[sync] warn: ${warning}`);
 
-  if (events.length < previousEvents.length) {
+  if (events.length < previousIds.size) {
     console.error('[sync] refusing to shrink the event log; nothing written.');
     process.exit(1);
   }

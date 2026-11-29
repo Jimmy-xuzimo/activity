@@ -310,6 +310,50 @@ export function mergeEvents(existing: ActivityEvent[], incoming: ActivityEvent[]
   return [...map.values()].sort(compareEvents);
 }
 
+const privateTitles: Record<EventType, string> = {
+  repo_created: '创建一个私有项目',
+  commit: '提交代码',
+  release: '发布版本',
+  issue_opened: '创建了一个 Issue',
+  issue_commented: '评论了一个 Issue',
+  pr_opened: '提交一个 PR',
+  pr_merged: '合并了一个 PR',
+  pr_closed: '关闭了一个 PR',
+  star_received: '收到 star',
+  fork_received: '被 fork',
+};
+
+export function privateEventId(type: EventType, repoAlias: string, identifier: string): string {
+  const digest = identifier ? createHash('sha256').update(identifier).digest('hex').slice(0, 16) : '';
+  return `${type}:private-v2-${repoAlias}${digest ? `:${digest}` : ''}`;
+}
+
+/** Use the same identity for stored and fetched activity before merging them. */
+export function anonymizePrivateEvent(event: ActivityEvent, privateSlugs: ReadonlyMap<string, string>): ActivityEvent {
+  const slug = event.repo?.toLowerCase();
+  const privateSlug = slug ? privateSlugs.get(slug) : undefined;
+  if (!event.meta?.private && !privateSlug) return event;
+
+  const [, key, ...parts] = event.id.split(':');
+  if (key.startsWith('private-v2-')) return event;
+  const repoAlias = privateSlug ? privateAlias(privateSlug) : key.slice('private-'.length);
+  return {
+    id: privateEventId(event.type, repoAlias, parts.join(':')),
+    type: event.type,
+    ts: event.ts,
+    repo: null,
+    repoName: '私有项目',
+    title: privateTitles[event.type],
+    url: null,
+    weight: event.weight,
+    meta: {
+      private: true,
+      additions: event.meta?.additions,
+      deletions: event.meta?.deletions,
+    },
+  };
+}
+
 export function buildRepos(repos: GhRepo[], events: ActivityEvent[], today: string): RepoRecord[] {
   const byName = new Map<string, ActivityEvent[]>();
   for (const event of events) {

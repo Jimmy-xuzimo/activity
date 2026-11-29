@@ -60,11 +60,11 @@ export function validateBundle(bundle: DataBundle, privateRepoNames: string[] = 
   }
 
   // Privacy guard: a private repository name must never reach the published JSON.
-  const serialized = JSON.stringify({ repos, events, aggregates, calendar, profile, state: bundle.state });
+  const serialized = JSON.stringify(bundle);
   for (const name of privateRepoNames) {
     if (!name || name.length < 3) continue;
-    const pattern = new RegExp(`(^|[^A-Za-z0-9_.-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^A-Za-z0-9_.-]|$)`);
-    if (pattern.test(serialized)) errors.push(`private repository name leaked: ${name}`);
+    const pattern = new RegExp(`(^|[^A-Za-z0-9_.-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^A-Za-z0-9_.-]|$)`, 'i');
+    if (pattern.test(serialized)) errors.push('private repository name present in the candidate snapshot');
   }
 
   // Contact details and credential-looking strings are stripped before writing.
