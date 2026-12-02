@@ -2,7 +2,7 @@
   "totals": {
     "commits": 316,
     "repos": 33,
-    "releases": 38,
+    "releases": 41,
     "prsOpened": 96,
     "prsMerged": 15,
     "issuesOpened": 7,
@@ -110,7 +110,7 @@
       "commits": 0,
       "additions": 0,
       "deletions": 0,
-      "events": 0
+      "events": 3
     }
   ],
   "byWeekdayHour": [
@@ -300,62 +300,62 @@
   "byLanguage": [
     {
       "name": "TypeScript",
-      "bytes": 53695667,
-      "pct": 0.5666432456330969,
+      "bytes": 53817620,
+      "pct": 0.5664123423823759,
       "color": "#3178c6"
     },
     {
       "name": "Python",
-      "bytes": 19798454,
-      "pct": 0.20893045677368288,
+      "bytes": 19838002,
+      "pct": 0.20878829611949132,
       "color": "#3572A5"
     },
     {
       "name": "Rust",
       "bytes": 7355477,
-      "pct": 0.07762137232524915,
+      "pct": 0.07741392051357326,
       "color": "#dea584"
     },
     {
       "name": "JavaScript",
-      "bytes": 4059183,
-      "pct": 0.04283601933352818,
+      "bytes": 4056423,
+      "pct": 0.042692487202588,
       "color": "#f1e05a"
     },
     {
       "name": "Swift",
       "bytes": 3268355,
-      "pct": 0.034490516433684684,
+      "pct": 0.03439833666533656,
       "color": "#F05138"
     },
     {
       "name": "Kotlin",
       "bytes": 2150342,
-      "pct": 0.02269227366336961,
+      "pct": 0.022631626020310873,
       "color": "#A97BFF"
     },
     {
       "name": "CSS",
-      "bytes": 988339,
-      "pct": 0.010429810262823802,
+      "bytes": 1080846,
+      "pct": 0.011375540475677324,
       "color": "#663399"
     },
     {
       "name": "HTML",
-      "bytes": 911895,
-      "pct": 0.009623106878932948,
+      "bytes": 892690,
+      "pct": 0.009395261884886829,
       "color": "#e34c26"
     },
     {
       "name": "Go",
-      "bytes": 702751,
-      "pct": 0.0074160380112589805,
+      "bytes": 702922,
+      "pct": 0.007398017536489061,
       "color": "#00ADD8"
     },
     {
       "name": "MDX",
       "bytes": 680075,
-      "pct": 0.007176741193547859,
+      "pct": 0.007157560548862887,
       "color": "#fcb32c"
     }
   ],
@@ -397,7 +397,7 @@
       "additions": 27400,
       "deletions": 22543,
       "stars": 2,
-      "releases": 3,
+      "releases": 4,
       "lastActivityAt": "2026-11-28T02:39:07Z"
     },
     {
@@ -407,7 +407,7 @@
       "additions": 13495,
       "deletions": 174,
       "stars": 0,
-      "releases": 2,
+      "releases": 3,
       "lastActivityAt": "2026-11-16T03:50:28Z"
     },
     {
@@ -427,7 +427,7 @@
       "additions": 8497,
       "deletions": 383,
       "stars": 0,
-      "releases": 5,
+      "releases": 6,
       "lastActivityAt": "2026-11-28T02:39:03Z"
     },
     {
@@ -636,7 +636,7 @@
     },
     {
       "type": "release",
-      "count": 38
+      "count": 41
     },
     {
       "type": "repo_created",
