@@ -110,7 +110,7 @@
       "commits": 2,
       "additions": 9026,
       "deletions": 5,
-      "events": 7
+      "events": 12
     }
   ],
   "byWeekdayHour": [
@@ -642,7 +642,7 @@
     },
     {
       "type": "pr_closed",
-      "count": 75
+      "count": 80
     },
     {
       "type": "release",
