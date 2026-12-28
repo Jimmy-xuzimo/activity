@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.pages_artifact.outputs.artifact_id }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,15 +39,44 @@ jobs:
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
+        id: pages_artifact
         with:
           path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Wait for Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$EXPECTED_ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::Missing or invalid Pages artifact ID from upload."
+            exit 1
+          fi
+          for attempt in {1..18}; do
+            if visible_ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id'); then
+              if [[ "$visible_ids" == "$EXPECTED_ARTIFACT_ID" ]]; then
+                echo "Pages artifact $EXPECTED_ARTIFACT_ID is available."
+                exit 0
+              fi
+            fi
+            echo "Waiting for Pages artifact metadata (attempt $attempt/18)."
+            if [[ "$attempt" -lt 18 ]]; then sleep 5; fi
+          done
+          echo "::error::Pages artifact $EXPECTED_ARTIFACT_ID did not become visible. Retry the deploy job while the artifact is retained."
+          exit 1
+
       - id: deployment
         uses: actions/deploy-pages@v4
